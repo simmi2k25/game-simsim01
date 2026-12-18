@@ -259,6 +259,7 @@ function createRoom(){
 function joinRoom(code){
   code=(code||'').trim().toUpperCase();
   if(code.length<4){setL('Type the 4-letter code your friend sent.');return}
+  if(isHost&&peer&&!peer.destroyed&&code===roomCode){setL('That’s your own room, so you’re already in it! Send the invite link to your friend and the game starts when they join. To test alone, open the link in another tab.');return}
   if(!window.Peer){setL('Couldn’t load the connection library. Check your internet and reload.');return}
   initAudio();saveName();cleanupNet();isHost=false;roomCode=code;
   setL('Joining room '+code+'…');
